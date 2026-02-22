@@ -1,0 +1,41 @@
+/* ============================================================
+   HAVEN REAL ESTATE — PROPERTIES PAGE STYLES
+   properties.css
+   ============================================================ */
+
+/* ─── FILTERS ─── */
+.filters-row  { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 2.5rem; }
+.filter-item  { display: flex; flex-direction: column; gap: 0.3rem; }
+.filter-label { color: var(--mid); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.filter-select {
+  padding: 0.5rem 0.8rem; border: 1px solid var(--border);
+  border-radius: var(--radius); background: #fff; color: var(--charcoal);
+  outline: none; cursor: pointer; transition: border-color 0.2s;
+  font-family: var(--font-sans);
+}
+.filter-select:focus { border-color: var(--gold); }
+
+/* ─── RESULTS TOOLBAR ─── */
+.results-toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+}
+.results-count        { color: var(--mid); font-size: 0.85rem; }
+.results-count strong { color: var(--charcoal); }
+
+.view-toggle     { display: flex; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.view-toggle-btn { padding: 0.4rem 0.8rem; border: none; cursor: pointer; transition: var(--ease); }
+.view-toggle-btn.active      { background: var(--charcoal); color: var(--ivory); }
+.view-toggle-btn:not(.active){ background: #fff; color: var(--mid); }
+
+/* ─── NO RESULTS ─── */
+.no-results       { text-align: center; padding: 5rem 2rem; grid-column: 1/-1; }
+.no-results-title { color: var(--mid); margin-bottom: 0.5rem; font-family: var(--font-serif); font-size: 1.5rem; }
+.no-results-sub   { color: var(--mid); margin-bottom: 2rem; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+  .filters-row { flex-direction: column; }
+  .filter-item { width: 100%; }
+  .filter-select { width: 100%; }
+}

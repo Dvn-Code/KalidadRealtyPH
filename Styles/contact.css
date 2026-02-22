@@ -1,0 +1,62 @@
+/* ============================================================
+   HAVEN REAL ESTATE — CONTACT PAGE STYLES
+   contact.css
+   ============================================================ */
+
+/* ─── CONTACT GRID ─── */
+.contact-page-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+
+/* ─── CONTACT DETAILS ─── */
+.contact-detail-list { display: flex; flex-direction: column; gap: 1.6rem; margin-top: 1.8rem; }
+.contact-detail-item { display: flex; gap: 1.1rem; align-items: flex-start; }
+.contact-icon-wrap   {
+  width: 42px; height: 42px; background: var(--ivory);
+  border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 1rem;
+}
+.contact-detail-label { color: var(--gold); margin-bottom: 0.15rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.contact-detail-value { color: var(--slate); line-height: 1.55; font-size: 0.9rem; }
+.contact-detail-value a { color: var(--gold); }
+
+/* ─── ADVISOR DIRECT LINES ─── */
+.advisor-direct-section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.advisor-direct-heading { color: var(--gold); margin-bottom: 1.2rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.advisor-direct-list  { display: flex; flex-direction: column; gap: 0.85rem; }
+.advisor-direct-item  { display: flex; align-items: center; gap: 0.75rem; }
+.advisor-direct-item img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+.advisor-direct-name  { color: var(--charcoal); font-size: 0.88rem; }
+.advisor-direct-phone { color: var(--gold); font-size: 0.82rem; display: block; }
+
+/* ─── MAP ─── */
+.map-wrap { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+.directions-bar { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #fff; margin-top: 1.5rem; }
+.directions-cell { padding: 1.4rem 1.8rem; border-right: 1px solid var(--border); }
+.directions-cell:last-child { border-right: none; }
+.directions-cell-label { color: var(--gold); margin-bottom: 0.35rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.directions-cell p { color: var(--mid); font-size: 0.85rem; }
+
+/* ─── FAQ ─── */
+.faq-list    { max-width: 700px; }
+.faq-item    { border-bottom: 1px solid var(--border); }
+.faq-trigger {
+  width: 100%; text-align: left; padding: 1.3rem 0;
+  background: none; border: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  font-family: var(--font-sans);
+}
+.faq-question { color: var(--charcoal); font-size: 0.95rem; font-weight: 400; }
+.faq-icon    { color: var(--gold); flex-shrink: 0; font-size: 1.2rem; }
+.faq-answer  { display: none; padding-bottom: 1.3rem; }
+.faq-answer p { color: var(--mid); font-size: 0.9rem; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .contact-page-grid { grid-template-columns: 1fr; gap: 3rem; }
+}
+@media (max-width: 900px) {
+  .directions-bar { grid-template-columns: 1fr; }
+  .directions-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  .directions-cell:last-child { border-bottom: none; }
+}

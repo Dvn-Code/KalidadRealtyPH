@@ -1,0 +1,64 @@
+/* ============================================================
+   HAVEN REAL ESTATE — AGENTS PAGE STYLES
+   agents.css
+   ============================================================ */
+
+/* ─── FILTER BAR ─── */
+.agent-filter-bar { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+.agent-filter-bar span { color: var(--mid); margin-right: 0.4rem; font-size: 0.82rem; }
+.filter-pill {
+  padding: 0.38rem 0.9rem; border: 1px solid var(--border);
+  border-radius: var(--radius); transition: var(--ease);
+  cursor: pointer; font-size: 0.78rem;
+}
+.filter-pill--active   { background: var(--charcoal); color: var(--ivory); }
+.filter-pill--inactive { background: #fff; color: var(--slate); }
+.filter-pill--inactive:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ─── AGENTS GRID ─── */
+.agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px,1fr)); gap: 2rem; }
+.agent-card  { background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: var(--ease); }
+.agent-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+
+.agent-photo-wrap { position: relative; overflow: hidden; }
+.agent-photo-wrap img { width: 100%; height: 300px; object-fit: cover; transition: transform 0.5s ease; display: block; }
+.agent-card:hover .agent-photo-wrap img { transform: scale(1.04); }
+.agent-photo-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 1.3rem;
+  background: linear-gradient(transparent, rgba(15,15,15,0.8));
+}
+.agent-name        { color: #fff; line-height: 1.2; font-family: var(--font-serif); font-size: 1.3rem; }
+.agent-title-label { color: var(--gold); margin-top: 0.15rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.agent-body { padding: 1.4rem; }
+.agent-stats { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 1.1rem; }
+.agent-stat-cell { padding: 0.7rem 1rem; text-align: center; border-right: 1px solid var(--border); }
+.agent-stat-cell:last-child { border-right: none; }
+.agent-stat-num   { color: var(--gold); line-height: 1; font-family: var(--font-serif); font-size: 1.4rem; }
+.agent-stat-label { color: var(--mid); font-size: 0.72rem; }
+
+.agent-specialty-label { color: var(--gold); margin-bottom: 0.35rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.agent-specialty-value { color: var(--slate); margin-bottom: 0.9rem; font-size: 0.88rem; }
+.agent-bio         { color: var(--mid); margin-bottom: 1.1rem; font-size: 0.85rem; }
+.agent-actions     { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+
+/* ─── MODAL (agent inquiry) ─── */
+.modal-agent-header { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.modal-agent-header img { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold-lt); }
+.modal-agent-name  { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.1rem; }
+.modal-agent-phone { font-size: 0.78rem; color: var(--mid); margin-top: 0.15rem; }
+
+/* ─── CAREERS ─── */
+.careers-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.perks-grid    { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.perk-item     { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); color: var(--slate); font-size: 0.85rem; }
+.perk-check    { color: var(--gold); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .careers-split { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .agents-grid { grid-template-columns: 1fr; }
+  .perks-grid  { grid-template-columns: 1fr; }
+}

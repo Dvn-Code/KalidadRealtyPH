@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="Pictures/Logo3.ico">
+  <title>KALIDAD Real Estate</title>
+  <meta name="description" content="Meet the advisors behind Haven — specialists in luxury residential property across the Philippines.">
+  <link rel="stylesheet" href="Styles/style.css">
+  <link rel="stylesheet" href="Styles/agents.css">
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="haven-nav" id="mainNav">
+
+    <div class="nav-left">
+      <a href="index.html" class="nav-text">
+        <img class="nav-logo-img" src="Pictures/Logo2.png" alt="Logo">
+        KALIDAD
+      </a>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="agents.html" class="active">Our Agents</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="page-hero" style="min-height:340px">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=80')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-eyebrow label">The Experts</p>
+      <h1 class="page-title">Our <em>Advisors</em></h1>
+      <p class="page-subtitle">Every Haven advisor is a dedicated specialist — not a generalist. Each brings focused expertise in a distinct segment of the luxury market.</p>
+    </div>
+  </div>
+
+  <!-- ── FILTER BAR ── -->
+  <section class="section-sm bg-ivory">
+    <div class="agent-filter-bar">
+      <span>Filter by Specialty:</span>
+      <button class="filter-pill filter-pill--active" onclick="filterAgents('all', this)">All</button>
+      <button class="filter-pill filter-pill--inactive" onclick="filterAgents('Luxury Condominiums', this)">Luxury Condominiums</button>
+      <button class="filter-pill filter-pill--inactive" onclick="filterAgents('Landed Estates & Villas', this)">Landed Estates & Villas</button>
+      <button class="filter-pill filter-pill--inactive" onclick="filterAgents('Rental Portfolio & ROI', this)">Rental Portfolio & ROI</button>
+      <button class="filter-pill filter-pill--inactive" onclick="filterAgents('Beachfront & Resort Properties', this)">Beachfront & Resort Properties</button>
+    </div>
+  </section>
+
+  <!-- ── AGENTS GRID ── -->
+  <section class="section bg-cream">
+    <div class="agents-grid" id="agentsGrid"></div>
+  </section>
+
+  <!-- ── AGENT INQUIRY MODALS ── -->
+  <div id="agentModals"></div>
+
+  <!-- ── CAREERS ── -->
+  <section class="section bg-ivory">
+    <div class="careers-split scroll-reveal">
+      <div>
+        <p class="section-eyebrow label">Careers</p>
+        <h2 class="section-title">Join the <em>Haven</em> Team</h2>
+        <p class="section-desc" style="margin-bottom:2rem">We are always looking for exceptional individuals who share our values of integrity, expertise, and genuine care for clients.</p>
+        <a href="contact.html" class="btn-dark">Submit Your Application →</a>
+      </div>
+      <div class="perks-grid">
+        <div class="perk-item"><span class="perk-check">✓</span> Competitive Commission</div>
+        <div class="perk-item"><span class="perk-check">✓</span> Professional Development</div>
+        <div class="perk-item"><span class="perk-check">✓</span> Flexible Schedule</div>
+        <div class="perk-item"><span class="perk-check">✓</span> Premium Tools & CRM</div>
+        <div class="perk-item"><span class="perk-check">✓</span> Mentorship Program</div>
+        <div class="perk-item"><span class="perk-check">✓</span> Annual Team Retreat</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="haven-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">KALIDAD</div>
+        <p class="footer-tagline">Premier real estate advisors serving the Philippines' most distinguished residential market since 2004.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/kalidadrealtyph" target="_blank" class="social-icon" aria-label="Facebook">f</a>
+          <a href="#" class="social-icon" aria-label="Instagram">in</a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">li</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Properties</div>
+        <ul>
+          <li><a href="properties.html">For Sale</a></li>
+          <li><a href="properties.html">For Rent</a></li>
+          <li><a href="properties.html">Condominiums</a></li>
+          <li><a href="properties.html">Houses & Estates</a></li>
+          <li><a href="properties.html">All Listings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul>
+          <li><a href="about.html">About Kalidad</a></li>
+          <li><a href="agents.html">Our Agents</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="tel:+6328888470">+63 917 639 1089</a></li>
+          <li><a href="mailto:advisors@havenph.com">kalidadrealtyph@gmail.com</a></li>
+          <li style="color:rgba(245,240,232,0.35);font-size:0.8rem;line-height:1.6;margin-top:0.5rem">Lapu-lapu City</li>
+          <li style="color:rgba(245,240,232,0.35);font-size:0.75rem;margin-top:0.4rem">Mon–Fri, 8:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Kalidad. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script>
+    function buildAgentsGrid(filter) {
+      const list = filter === 'all' ? agents : agents.filter(a => a.speciality === filter);
+      document.getElementById('agentsGrid').innerHTML = list.map((a, i) => `
+        <div class="agent-card scroll-reveal" style="transition-delay:${i * 0.1}s">
+          <div class="agent-photo-wrap">
+            <img src="${a.image}" alt="${a.name}">
+            <div class="agent-photo-overlay">
+              <div class="agent-name">${a.name}</div>
+              <div class="agent-title-label">${a.title}</div>
+            </div>
+          </div>
+          <div class="agent-body">
+            <div class="agent-stats">
+              <div class="agent-stat-cell">
+                <div class="agent-stat-num">${a.sales}</div>
+                <div class="agent-stat-label">Properties Sold</div>
+              </div>
+              <div class="agent-stat-cell">
+                <div class="agent-stat-num">${a.years}y</div>
+                <div class="agent-stat-label">Experience</div>
+              </div>
+            </div>
+            <div class="agent-specialty-label">Speciality</div>
+            <p class="agent-specialty-value">${a.speciality}</p>
+            <p class="agent-bio">${a.bio}</p>
+            <div class="agent-actions">
+              <button class="btn-primary" style="padding:0.6rem 1.2rem;font-size:0.72rem" onclick="openAgentModal(${a.id})">
+                Contact ${a.name.split(' ')[0]}
+              </button>
+              <a href="tel:${a.phone.replace(/\s/g,'')}" class="btn-outline" style="padding:0.6rem 1.2rem;font-size:0.72rem">📞 Call</a>
+            </div>
+          </div>
+        </div>`).join('');
+      initReveal();
+    }
+
+    function buildAgentModals() {
+      document.getElementById('agentModals').innerHTML = agents.map(a => `
+        <div class="modal-overlay" id="agent-modal-${a.id}">
+          <div class="modal-box" style="max-width:520px">
+            <button class="modal-close-btn" onclick="closeAgentModal(${a.id})">✕</button>
+            <div style="padding:2rem">
+              <div class="modal-agent-header">
+                <img src="${a.image}" alt="${a.name}">
+                <div>
+                  <div class="modal-agent-name">${a.name}</div>
+                  <div class="agent-title-label">${a.title}</div>
+                  <div class="modal-agent-phone">📞 ${a.phone}</div>
+                </div>
+              </div>
+              <div id="agentSuccess-${a.id}" class="alert-success" style="display:none">
+                ✅ Thank you! Your message has been sent to ${a.name.split(' ')[0]}.
+              </div>
+              <div class="form-group"><label>Your Name *</label><input type="text" id="aName-${a.id}" placeholder="Full name"></div>
+              <div class="form-group"><label>Email Address *</label><input type="email" id="aEmail-${a.id}" placeholder="your@email.com"></div>
+              <div class="form-group"><label>Message *</label><textarea id="aMsg-${a.id}" placeholder="What are you looking for?" style="min-height:90px"></textarea></div>
+              <button class="btn-primary btn-full" onclick="submitAgentForm(${a.id}, '${a.name.split(' ')[0]}')">
+                Send to ${a.name.split(' ')[0]} →
+              </button>
+            </div>
+          </div>
+        </div>`).join('');
+
+      document.querySelectorAll('.modal-overlay').forEach(o => {
+        o.addEventListener('click', e => { if (e.target === o) { o.classList.remove('active'); document.body.style.overflow = ''; } });
+      });
+    }
+
+    function openAgentModal(id) {
+      document.getElementById('agent-modal-' + id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeAgentModal(id) {
+      document.getElementById('agent-modal-' + id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function submitAgentForm(id, firstName) {
+      const n = document.getElementById('aName-' + id).value.trim();
+      const e = document.getElementById('aEmail-' + id).value.trim();
+      const m = document.getElementById('aMsg-' + id).value.trim();
+      if (!n || !e || !m) { alert('Please fill in all fields.'); return; }
+      document.getElementById('agentSuccess-' + id).style.display = 'block';
+      ['aName','aEmail','aMsg'].forEach(p => document.getElementById(p + '-' + id).value = '');
+    }
+
+    function filterAgents(spec, btn) {
+      document.querySelectorAll('.agent-filter-bar .filter-pill').forEach(p => {
+        p.classList.remove('filter-pill--active');
+        p.classList.add('filter-pill--inactive');
+      });
+      btn.classList.add('filter-pill--active');
+      btn.classList.remove('filter-pill--inactive');
+      buildAgentsGrid(spec);
+    }
+
+    buildAgentsGrid('all');
+    buildAgentModals();
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* ============================================================
+   HAVEN REAL ESTATE — ABOUT PAGE STYLES
+   about.css
+   ============================================================ */
+
+/* ─── WHO WE ARE SPLIT ─── */
+.about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.about-body p { color: var(--slate); margin-bottom: 1.4rem; }
+
+.about-img-wrap { position: relative; }
+.about-img-wrap img { border-radius: 6px; width: 100%; height: 440px; object-fit: cover; }
+.about-volume-badge {
+  position: absolute; bottom: -1.5rem; left: -1.5rem;
+  background: var(--charcoal); color: var(--ivory);
+  padding: 1.3rem 1.8rem; border-radius: 4px; box-shadow: var(--shadow-lg);
+}
+.about-volume-num   { color: var(--gold); line-height: 1; font-family: var(--font-serif); font-size: 1.8rem; }
+.about-volume-label { color: rgba(245,240,232,0.5); margin-top: 0.2rem; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+}
+.stat-cell {
+  padding: 2.2rem 1.8rem; text-align: center;
+  background: #fff; border-right: 1px solid var(--border);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-num   { color: var(--gold); line-height: 1; margin-bottom: 0.25rem; font-family: var(--font-serif); font-size: 2rem; }
+.stat-title { color: var(--charcoal); margin-bottom: 0.15rem; font-family: var(--font-serif); font-size: 1rem; }
+.stat-sub   { color: var(--mid); font-size: 0.78rem; }
+
+/* ─── TIMELINE ─── */
+.timeline-wrapper { position: relative; margin-top: 3.5rem; }
+.timeline-line    { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border); transform: translateX(-50%); }
+.timeline-item    { display: grid; grid-template-columns: 1fr 60px 1fr; align-items: center; margin-bottom: 3rem; }
+.timeline-card    { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 1.6rem; box-shadow: var(--shadow); }
+.timeline-year         { color: var(--gold); line-height: 1; margin-bottom: 0.25rem; font-family: var(--font-serif); font-size: 1.4rem; }
+.timeline-event-title  { color: var(--charcoal); margin-bottom: 0.4rem; font-family: var(--font-serif); font-size: 1.05rem; }
+.timeline-event-desc   { color: var(--mid); font-size: 0.85rem; }
+.timeline-dot          { display: flex; justify-content: center; align-items: center; }
+.timeline-dot-inner    { width: 13px; height: 13px; border-radius: 50%; background: var(--gold); border: 3px solid var(--cream); box-shadow: 0 0 0 2px var(--gold); position: relative; z-index: 1; }
+
+/* ─── VALUES ─── */
+.values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 2.5rem; }
+.value-card  { border-top: 1px solid rgba(201,169,110,0.3); padding-top: 1.4rem; }
+.value-icon  { font-size: 1.6rem; display: block; margin-bottom: 0.9rem; }
+.value-title { color: var(--ivory); margin-bottom: 0.5rem; font-family: var(--font-serif); font-size: 1.1rem; }
+.value-text  { color: rgba(245,240,232,0.5); font-size: 0.88rem; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .about-split { grid-template-columns: 1fr; gap: 3rem; }
+  .stats-bar   { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .timeline-item { display: block; }
+  .timeline-line { display: none; }
+}
+@media (max-width: 600px) {
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+}

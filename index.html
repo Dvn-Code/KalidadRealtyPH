@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="Pictures/Logo3.ico">
+  <title>KALIDAD Real Estate</title>
+  <meta name="description" content="Premier real estate advisors serving the Philippines finest residential market since 2004.">
+  <link rel="stylesheet" href="Styles/style.css">
+  <link rel="stylesheet" href="Styles/index.css">
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="haven-nav" id="mainNav">
+    <div class="nav-left">
+      <a href="index.html" class="nav-text">
+        <img class="nav-logo-img" src="Pictures/Logo2.png" alt="Logo">
+        KALIDAD
+      </a>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="agents.html">Our Agents</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow label">Reality and Services</p>
+      <h1 class="hero-title">Where Comfort Meets Quality.</h1>
+      <p class="hero-subtitle">We curate the Philippines' finest residential properties — from skyline penthouses to private coastal estates.</p>
+      <div class="hero-actions">
+        <a href="properties.html" class="btn-primary">Explore Properties →</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num">1,240+</span><span class="hero-stat-label">Properties Sold</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">98%</span><span class="hero-stat-label">Client Satisfaction</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">20 Yrs</span><span class="hero-stat-label">Market Expertise</span></div>
+    </div>
+  </section>
+
+  <!-- ── FEATURED PROPERTIES ── -->
+  <section class="section bg-ivory">
+    <div class="section-header scroll-reveal">
+      <div>
+        <p class="section-eyebrow label">Handpicked Selections</p>
+        <h2 class="section-title">Featured <em>Properties</em></h2>
+      </div>
+      <div>
+        <p class="section-desc">Our advisors personally vet every listing. These represent the finest available inventory.</p>
+        <a href="properties.html" class="link-gold">View All Properties →</a>
+      </div>
+    </div>
+    <div class="featured-grid scroll-reveal">
+      <div class="feat-card" onclick="openModal(1)">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Penthouse Suite — Makati CBD" loading="lazy">
+        <div class="feat-card-info">
+          <div class="feat-badge label">For Sale</div>
+          <div class="feat-title">Penthouse Suite — Makati CBD</div>
+          <div class="feat-price">₱ 28.5<span class="price-unit">M</span></div>
+        </div>
+      </div>
+      <div class="feat-card" onclick="openModal(2)">
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80" alt="Colonial Villa — Forbes Park" loading="lazy">
+        <div class="feat-card-info">
+          <div class="feat-badge label">For Sale</div>
+          <div class="feat-title">Colonial Villa — Forbes Park</div>
+          <div class="feat-price">₱ 85<span class="price-unit">M</span></div>
+        </div>
+      </div>
+      <div class="feat-card" onclick="openModal(4)">
+        <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80" alt="Beachfront Residence — Batangas" loading="lazy">
+        <div class="feat-card-info">
+          <div class="feat-badge label">For Sale</div>
+          <div class="feat-title">Beachfront Residence — Batangas</div>
+          <div class="feat-price">₱ 42<span class="price-unit">M</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BROWSE PROPERTIES ── -->
+  <section class="section bg-cream">
+    <div class="section-header scroll-reveal">
+      <div>
+        <p class="section-eyebrow label">Full Portfolio</p>
+        <h2 class="section-title">Browse <em>Properties</em></h2>
+      </div>
+      <a href="properties.html" class="btn-outline">All Listings →</a>
+    </div>
+    <div class="search-bar-wrap scroll-reveal">
+      <input type="text" class="search-input" id="homeSearch" placeholder="Search properties…">
+      <button class="search-btn" onclick="goSearch()">Search</button>
+    </div>
+    <div class="properties-grid" id="homeGrid"></div>
+    <div class="section-cta scroll-reveal">
+      <a href="properties.html" class="btn-dark">View All 9 Properties →</a>
+    </div>
+  </section>
+
+  <!-- ── WHY HAVEN ── -->
+  <section class="section bg-dark">
+    <div class="section-header scroll-reveal">
+      <div>
+        <p class="section-eyebrow label">Our Promise</p>
+        <h2 class="section-title white">Why Choose <em>KALIDAD</em></h2>
+      </div>
+      <a href="about.html" class="btn-outline btn-outline--dark">Our Story →</a>
+    </div>
+    <div class="why-grid scroll-reveal">
+      <div class="why-card">
+        <span class="why-icon"></span>
+        <h3 class="why-card-title">Expert Local Knowledge</h3>
+        <p class="why-card-text">Decades navigating Metro Manila and provincial markets. We know every micro-market intimately.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon"></span>
+        <h3 class="why-card-title">Full Discretion</h3>
+        <p class="why-card-text">High-net-worth transactions require absolute confidentiality. Our clients trust us with their most sensitive acquisitions.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon"></span>
+        <h3 class="why-card-title">Data-Driven Valuations</h3>
+        <p class="why-card-text">Precise market analysis ensures you never overpay and always maximize returns.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon"></span>
+        <h3 class="why-card-title">End-to-End Service</h3>
+        <p class="why-card-text">From initial search through title transfer — we are with you at every step.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="section bg-cream">
+    <div class="contact-home-grid">
+      <div class="scroll-reveal">
+        <p class="section-eyebrow label">Get in Touch</p>
+        <h2 class="section-title">Let's Find Your<br><em>Perfect Property</em></h2>
+        <ul class="contact-quick-list">
+          <li>📍 <span>Lapu-lapu City</span></li>
+          <li>📞 <a href="tel:+6328888470">+63 0917 639 1089</a></li>
+          <li>✉️ <a href="mailto:advisors@havenph.com" class="text-gold">kalidadrealtyph@gmail.com</a></li>
+        </ul>
+        <a href="contact.html" class="btn-dark">Full Contact Page →</a>
+      </div>
+      <div class="scroll-reveal reveal-delay-1">
+        </div>
+      </div>
+  </section>
+
+  <!-- ── MODALS ── -->
+  <div id="modalsContainer"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="haven-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">KALIDAD</div>
+        <p class="footer-tagline">Premier real estate advisors serving the Philippines' most distinguished residential market since 2004.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/kalidadrealtyph" target="_blank" class="social-icon" aria-label="Facebook">f</a>
+          <a href="#" class="social-icon" aria-label="Instagram">in</a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">li</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Properties</div>
+        <ul>
+          <li><a href="properties.html">For Sale</a></li>
+          <li><a href="properties.html">For Rent</a></li>
+          <li><a href="properties.html">Condominiums</a></li>
+          <li><a href="properties.html">Houses & Estates</a></li>
+          <li><a href="properties.html">All Listings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul>
+          <li><a href="about.html">About Kalidad</a></li>
+          <li><a href="agents.html">Our Agents</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="tel:+6328888470">+63 917 639 1089</a></li>
+          <li><a href="mailto:advisors@havenph.com">kalidadrealtyph@gmail.com</a></li>
+          <li style="color:rgba(245,240,232,0.35);font-size:0.8rem;line-height:1.6;margin-top:0.5rem">Lapu-lapu City</li>
+          <li style="color:rgba(245,240,232,0.35);font-size:0.75rem;margin-top:0.4rem">Mon–Fri, 8:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Kalidad. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script>
+    buildPropertyGrid('homeGrid', 6);
+    buildModals();
+
+    function goSearch() {
+      const q = document.getElementById('homeSearch').value;
+      if (q) window.location.href = 'properties.html?q=' + encodeURIComponent(q);
+      else window.location.href = 'properties.html';
+    }
+    document.getElementById('homeSearch').addEventListener('keydown', e => {
+      if (e.key === 'Enter') goSearch();
+    });
+
+    function submitHomeForm() {
+      const n = document.getElementById('hName').value.trim();
+      const e = document.getElementById('hEmail').value.trim();
+      const m = document.getElementById('hMsg').value.trim();
+      if (!n || !e || !m) { alert('Please fill in all required fields.'); return; }
+      document.getElementById('homeFormSuccess').style.display = 'block';
+      ['hName','hEmail','hMsg'].forEach(id => document.getElementById(id).value = '');
+    }
+  </script>
+</body>
+</html>

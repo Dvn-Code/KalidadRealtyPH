@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="Pictures/Logo3.ico">
+  <title>KALIDAD Real Estate</title>
+  <meta name="description" content="Browse our full portfolio of luxury condominiums, houses, and estates for sale and rent across the Philippines.">
+  <link rel="stylesheet" href="Styles/style.css">
+  <link rel="stylesheet" href="Styles/properties.css">
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="haven-nav" id="mainNav">
+
+    <div class="nav-left">
+      <a href="index.html" class="nav-text">
+        <img class="nav-logo-img" src="Pictures/Logo2.png" alt="Logo">
+        KALIDAD
+      </a>
+    </div>
+    
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html" class="active">Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="agents.html">Our Agents</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="page-hero" style="min-height:300px">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=1600&q=80')"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-eyebrow label">Full Portfolio</p>
+      <h1 class="page-title">Our <em>Properties</em></h1>
+      <p class="page-subtitle">Curated residential listings across Metro Manila and the Philippine archipelago.</p>
+    </div>
+  </div>
+
+  <!-- ── SEARCH & FILTERS ── -->
+  <section class="section-sm bg-ivory">
+    <div class="search-bar-wrap">
+      <input type="text" class="search-input" id="propSearch" placeholder="Search by title, location, or description…">
+      <button class="search-btn" onclick="filterProps()">Search</button>
+    </div>
+    <div class="filters-row">
+      <div class="filter-item">
+        <label class="filter-label">Type</label>
+        <select class="filter-select" id="filterType" onchange="filterProps()">
+          <option value="all">All Types</option>
+          <option value="condo">Condominium</option>
+          <option value="house">House & Lot</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <label class="filter-label">Status</label>
+        <select class="filter-select" id="filterStatus" onchange="filterProps()">
+          <option value="all">Buy & Rent</option>
+          <option value="for_sale">For Sale</option>
+          <option value="for_rent">For Rent</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <label class="filter-label">Location</label>
+        <select class="filter-select" id="filterLoc" onchange="filterProps()">
+          <option value="all">All Locations</option>
+          <option>Makati City</option>
+          <option>Forbes Park</option>
+          <option>Bonifacio Global City</option>
+          <option>Batangas</option>
+          <option>Ortigas Center</option>
+          <option>Alabang</option>
+          <option>Rockwell Center</option>
+          <option>Tagaytay City</option>
+          <option>San Juan City</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <label class="filter-label">Sort By</label>
+        <select class="filter-select" id="filterSort" onchange="filterProps()">
+          <option value="default">Default</option>
+          <option value="price_asc">Price: Low → High</option>
+          <option value="price_desc">Price: High → Low</option>
+          <option value="newest">Newest First</option>
+          <option value="sqm_desc">Largest First</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESULTS ── -->
+  <section class="section bg-cream">
+    <div class="results-toolbar">
+      <p class="results-count" id="resultsCount"></p>
+      <div class="view-toggle">
+        <button class="view-toggle-btn active" id="btnGrid" onclick="setView('grid')" title="Grid view">⊞</button>
+        <button class="view-toggle-btn" id="btnList" onclick="setView('list')" title="List view">☰</button>
+      </div>
+    </div>
+    <div class="properties-grid" id="propGrid"></div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <div class="cta-section cta-section--dark scroll-reveal">
+    <p class="section-eyebrow label">Can't find what you need?</p>
+    <h2 class="section-title white">Contact Us</h2>
+    <p class="cta-desc">We are happy to assist you if you cant find what you're looking for.</p>
+    <a href="contact.html" class="btn-primary">Contact Us</a>
+  </div>
+
+  <!-- ── MODALS ── -->
+  <div id="modalsContainer"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="haven-footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">KALIDAD</div>
+        <p class="footer-tagline">Premier real estate advisors serving the Philippines' most distinguished residential market since 2004.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/kalidadrealtyph" target="_blank" class="social-icon" aria-label="Facebook">f</a>
+          <a href="#" class="social-icon" aria-label="Instagram">in</a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">li</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Properties</div>
+        <ul>
+          <li><a href="properties.html">For Sale</a></li>
+          <li><a href="properties.html">For Rent</a></li>
+          <li><a href="properties.html">Condominiums</a></li>
+          <li><a href="properties.html">Houses & Estates</a></li>
+          <li><a href="properties.html">All Listings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul>
+          <li><a href="about.html">About Kalidad</a></li>
+          <li><a href="agents.html">Our Agents</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="tel:+6328888470">+63 917 639 1089</a></li>
+          <li><a href="mailto:advisors@havenph.com">kalidadrealtyph@gmail.com</a></li>
+          <li style="color:rgba(245,240,232,0.35);font-size:0.8rem;line-height:1.6;margin-top:0.5rem">Lapu-lapu City</li>
+          <li style="color:rgba(245,240,232,0.35);font-size:0.75rem;margin-top:0.4rem">Mon–Fri, 8:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Kalidad. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script>
+    function filterProps() {
+      const q    = document.getElementById('propSearch').value.toLowerCase();
+      const type = document.getElementById('filterType').value;
+      const stat = document.getElementById('filterStatus').value;
+      const loc  = document.getElementById('filterLoc').value;
+      const sort = document.getElementById('filterSort').value;
+
+      let filtered = properties.filter(p => {
+        if (type !== 'all' && p.type !== type)         return false;
+        if (stat !== 'all' && p.status !== stat)       return false;
+        if (loc  !== 'all' && p.location !== loc)      return false;
+        if (q && !(p.title + ' ' + p.location + ' ' + p.description).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sort === 'price_asc')  filtered.sort((a,b) => a.price - b.price);
+      if (sort === 'price_desc') filtered.sort((a,b) => b.price - a.price);
+      if (sort === 'newest')     filtered.sort((a,b) => b.year  - a.year);
+      if (sort === 'sqm_desc')   filtered.sort((a,b) => b.sqm   - a.sqm);
+
+      const grid = document.getElementById('propGrid');
+      grid.innerHTML = filtered.length
+        ? filtered.map((p,i) => propCardHTML(p, Math.min(i * 0.06, 0.4))).join('')
+        : `<div class="no-results">
+            <p class="no-results-title">No properties found.</p>
+            <p class="no-results-sub">Try adjusting your filters or clearing the search.</p>
+            <a href="properties.html" class="btn-primary">View All Properties</a>
+           </div>`;
+
+      document.getElementById('resultsCount').innerHTML =
+        `Showing <strong>${filtered.length}</strong> of <strong>${properties.length}</strong> properties`;
+
+      initReveal();
+    }
+
+    function setView(view) {
+      const grid = document.getElementById('propGrid');
+      document.getElementById('btnGrid').classList.toggle('active', view === 'grid');
+      document.getElementById('btnList').classList.toggle('active', view === 'list');
+      grid.style.gridTemplateColumns = view === 'list' ? '1fr' : '';
+    }
+
+    // Read URL params on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('q'))      document.getElementById('propSearch').value  = params.get('q');
+      if (params.get('status')) document.getElementById('filterStatus').value = params.get('status');
+      if (params.get('type'))   document.getElementById('filterType').value   = params.get('type');
+      filterProps();
+      buildModals();
+    });
+  </script>
+</body>
+</html>
