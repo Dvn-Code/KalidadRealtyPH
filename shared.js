@@ -226,52 +226,6 @@ function globalSearch(query) {
   return { properties: matchedProps, agents: matchedAgents, pages: matchedPages };
 }
 
-/* ── INJECT GLOBAL SEARCH UI INTO NAV ── */
-function injectGlobalSearch() {
-  const nav = document.getElementById('mainNav');
-  if (!nav) return;
-
-  // Inject search toggle button into nav
-  const searchToggle = document.createElement('button');
-  searchToggle.className = 'global-search-toggle';
-  searchToggle.setAttribute('aria-label', 'Search site');
-  searchToggle.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
-  searchToggle.onclick = toggleGlobalSearch;
-
-  const navLinks = nav.querySelector('.nav-links');
-  if (navLinks) nav.insertBefore(searchToggle, navLinks);
-
-  // Inject overlay
-  const overlay = document.createElement('div');
-  overlay.id = 'globalSearchOverlay';
-  overlay.innerHTML = `
-    <div class="gs-panel">
-      <div class="gs-header">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="globalSearchInput" placeholder="Search properties, agents, pages…" autocomplete="off" autofocus>
-        <button class="gs-close" onclick="toggleGlobalSearch()">✕</button>
-      </div>
-      <div class="gs-results" id="gsResults">
-        <p class="gs-hint">Type to search across all properties, agents, and pages.</p>
-      </div>
-    </div>`;
-  overlay.addEventListener('click', e => { if (e.target === overlay) toggleGlobalSearch(); });
-  document.body.appendChild(overlay);
-
-  // Live search
-  document.getElementById('globalSearchInput').addEventListener('input', e => {
-    renderGlobalResults(e.target.value);
-  });
-
-  // Keyboard shortcut: / to open
-  document.addEventListener('keydown', e => {
-    if (e.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
-      e.preventDefault();
-      openGlobalSearch();
-    }
-    if (e.key === 'Escape') closeGlobalSearch();
-  });
-}
 
 function openGlobalSearch() {
   const overlay = document.getElementById('globalSearchOverlay');
@@ -364,255 +318,6 @@ function escapeHtml(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-/* ── INJECT GLOBAL SEARCH STYLES ── */
-function injectSearchStyles() {
-  const style = document.createElement('style');
-  style.textContent = `
-    /* ── Search Toggle Button in Nav ── */
-    .global-search-toggle {
-      background: none;
-      border: 1px solid rgba(180,150,80,0.4);
-      border-radius: 6px;
-      color: inherit;
-      cursor: pointer;
-      padding: 6px 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      transition: background 0.2s, border-color 0.2s;
-      margin-right: 80em;
-      
-    }
-    .global-search-toggle::after {
-      content: '/';
-      font-size: 0.65rem;
-      color: #b49650;
-      border: 1px solid rgba(180,150,80,0.45);
-      border-radius: 3px;
-      padding: 1px 5px;
-      font-family: monospace;
-    }
-    .global-search-toggle:hover {
-      background: rgba(180,150,80,0.08);
-      border-color: #b49650;
-    }
-
-    /* ── Overlay ── */
-    #globalSearchOverlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15,12,8,0.72);
-      backdrop-filter: blur(6px);
-      z-index: 9999;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: clamp(60px, 10vh, 120px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-    #globalSearchOverlay.active {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    /* ── Panel ── */
-    .gs-panel {
-      background: #faf7f2;
-      border-radius: 16px;
-      width: min(660px, 94vw);
-      max-height: 72vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(180,150,80,0.2);
-      transform: translateY(-12px);
-      transition: transform 0.22s ease;
-    }
-    #globalSearchOverlay.active .gs-panel {
-      transform: translateY(0);
-    }
-
-    /* ── Search Input Header ── */
-    .gs-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 18px 20px;
-      border-bottom: 1px solid rgba(180,150,80,0.18);
-      background: #fff;
-    }
-    .gs-header svg { color: #b49650; flex-shrink: 0; }
-    #globalSearchInput {
-      flex: 1;
-      border: none;
-      outline: none;
-      font-size: 1.05rem;
-      font-family: inherit;
-      background: transparent;
-      color: #1a1713;
-    }
-    #globalSearchInput::placeholder { color: #aaa; }
-    .gs-close {
-      background: none;
-      border: none;
-      font-size: 1rem;
-      color: #888;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 6px;
-      transition: background 0.15s;
-    }
-    .gs-close:hover { background: #f0ebe3; color: #333; }
-
-    /* ── Results Area ── */
-    .gs-results {
-      overflow-y: auto;
-      flex: 1;
-      padding: 12px 8px;
-    }
-    .gs-hint, .gs-empty {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: #888;
-      font-size: 0.9rem;
-    }
-    .gs-empty strong { color: #333; }
-
-    .gs-section-label {
-      font-size: 0.67rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #b49650;
-      padding: 10px 14px 4px;
-      font-weight: 600;
-    }
-
-    /* ── Result Row ── */
-    .gs-result-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s;
-      margin-bottom: 2px;
-    }
-    .gs-result-item:hover { background: rgba(180,150,80,0.09); }
-
-    .gs-thumb {
-      width: 52px;
-      height: 40px;
-      object-fit: cover;
-      border-radius: 7px;
-      flex-shrink: 0;
-    }
-    .gs-thumb--round { border-radius: 50%; width: 42px; height: 42px; }
-
-    .gs-page-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: rgba(180,150,80,0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .gs-result-body { flex: 1; min-width: 0; }
-    .gs-result-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #1a1713;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .gs-result-meta {
-      font-size: 0.75rem;
-      color: #888;
-      margin-top: 2px;
-    }
-    .gs-result-price {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #b49650;
-      white-space: nowrap;
-    }
-    .gs-result-arrow { color: #b49650; font-size: 0.9rem; }
-
-    mark.gs-highlight {
-      background: rgba(180,150,80,0.25);
-      color: inherit;
-      border-radius: 2px;
-      padding: 0 1px;
-    }
-
-    /* ── Share Row in Modal ── */
-    .modal-share-row {
-      margin: 1rem 0 0.5rem;
-      padding: 0.9rem 1rem;
-      background: rgba(180,150,80,0.07);
-      border: 1px solid rgba(180,150,80,0.2);
-      border-radius: 10px;
-    }
-    .modal-share-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #8a6a1e;
-      display: block;
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.02em;
-    }
-    .modal-share-link-wrap {
-      display: flex;
-      gap: 8px;
-    }
-    .modal-share-input {
-      flex: 1;
-      font-size: 0.76rem;
-      padding: 6px 10px;
-      border: 1px solid rgba(180,150,80,0.3);
-      border-radius: 6px;
-      background: #fff;
-      color: #555;
-      font-family: monospace;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .modal-share-copy-btn {
-      padding: 6px 14px;
-      background: #b49650;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s;
-    }
-    .modal-share-copy-btn:hover { background: #9a7e3a; }
-    .modal-share-copied {
-      display: none;
-      font-size: 0.75rem;
-      color: #2e7d32;
-      margin-top: 5px;
-      font-weight: 600;
-    }
-  `;
-  document.head.appendChild(style);
-}
 
 /* ── SCROLL REVEAL ── */
 const revealObserver = new IntersectionObserver((entries) => {
@@ -638,24 +343,34 @@ window.addEventListener('scroll', () => {
 
 /* ── HAMBURGER ── */
 document.addEventListener('DOMContentLoaded', () => {
+  // Hamburger
   const ham = document.getElementById('hamburger');
   const nav = document.getElementById('navLinks');
   if (ham) ham.addEventListener('click', () => nav.classList.toggle('open'));
 
+  // Escape key
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeModal(); closeGlobalSearch(); }
+    if (e.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
+      e.preventDefault(); openGlobalSearch();
+    }
   });
 
-  // Store original page title for restoration
+  // Live search input
+  const input = document.getElementById('globalSearchInput');
+  if (input) {
+    input.addEventListener('input', e => renderGlobalResults(e.target.value));
+  }
+
+  // Close overlay on backdrop click
+  const overlay = document.getElementById('globalSearchOverlay');
+  if (overlay) {
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeGlobalSearch(); });
+  }
+
   const titleEl = document.querySelector('title');
   if (titleEl) titleEl.dataset.original = titleEl.textContent;
 
-  // Inject search UI & styles
-  injectSearchStyles();
-  injectGlobalSearch();
-
-  // Auto-open property from shared URL (?id=X)
   handleDeepLink();
-
   initReveal();
 });

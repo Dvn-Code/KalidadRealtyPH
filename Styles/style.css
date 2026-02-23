@@ -65,21 +65,27 @@ ul  { list-style: none; }
 /* ─── 4. NAVIGATION ─── */
 
 .haven-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 4rem; height: 80px;
+  position: fixed; 
+  top: 0; left: 0; right: 0; 
+  z-index: 1000;
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  height: 80px;
   background: rgba(250,248,244,0.95);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   transition: box-shadow 0.3s;
+  padding: 0 2rem;
+  gap: 1.5rem;
 }
 
 .nav-left {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  flex: 1;
+  flex-shrink: 0;
 }
+
 .nav-text {
   display: flex;
   align-items: center;
@@ -88,51 +94,307 @@ ul  { list-style: none; }
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--charcoal);
-  text-decoration: none;
-  margin-top: 0.5rem;
   white-space: nowrap;
 }
 
 .nav-logo-img {
-  margin-top: -0.5rem;
-  width: 60px;
-  height: 60px;
+  width: 50px;
+  height: 50px;
   object-fit: cover;
-  flex-shrink: 0;
 }
 
-.nav-links{ display: flex; gap: 2.5rem; align-items: center; }
-.nav-links a{ color: var(--slate); transition: color 0.2s; font-size: 0.85rem; }
-.nav-links a:hover,
-.nav-links a.active{ 
+.nav-links {
+  display: flex; 
+  gap: 1.5rem; 
+  align-items: center; 
+  list-style: none;
+  flex: 1;
+  justify-content: center;
+}
+.nav-links a { 
+  color: var(--slate); 
+  transition: color 0.2s; 
+  font-size: 0.85rem; 
+  white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active { 
   color: var(--gold); 
-}
-
-.nav-links a.active{ 
   border-bottom: 1px solid var(--gold); 
   padding-bottom: 2px; 
 }
-
-
 
 .nav-cta-btn:hover{ 
   background: var(--gold) !important; 
   color: var(--charcoal) !important; 
 }
 
-.hamburger{
-  display: none; 
+.hamburger {
+  display: none;
   flex-direction: column; 
   gap: 5px;
-  cursor: pointer; border: none; background: none; padding: 4px;
+  cursor: pointer; 
+  border: none; 
+  background: none; 
+  padding: 4px;
+  flex-shrink: 0;
+  order: 3;
 }
 
-.hamburger span { display: block; 
+.hamburger span { 
+  display: block; 
   width: 24px; 
   height: 2px; 
   background: var(--charcoal); 
   transition: var(--ease); 
 }
+
+    /* ── Search Toggle Button in Nav ── */
+    .global-search-toggle {
+      background: none;
+      border: 1px solid rgba(180,150,80,0.4);
+      border-radius: 6px;
+      color: var(--slate, #3d3d3d);
+      cursor: pointer;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+      order: 2;
+      white-space: nowrap;
+    }
+    .global-search-toggle::after {
+      content: 'Discover the quality you deserve... (/)';
+      font-size: 0.65rem;
+      color: #b49650;
+      border: 1px solid rgba(180,150,80,0.45);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: monospace;
+    }
+    .global-search-toggle:hover {
+      background: rgba(180,150,80,0.08);
+      border-color: #b49650;
+    }
+    /* Hide shortcut hint on mobile */
+    @media (max-width: 600px) {
+      .global-search-toggle::after { display: none; }
+    }
+
+    /* ── Overlay ── */
+    #globalSearchOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,12,8,0.72);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: clamp(60px, 10vh, 120px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    #globalSearchOverlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ── Panel ── */
+    .gs-panel {
+      background: #faf7f2;
+      border-radius: 16px;
+      width: min(660px, 94vw);
+      max-height: 72vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(180,150,80,0.2);
+      transform: translateY(-12px);
+      transition: transform 0.22s ease;
+    }
+    #globalSearchOverlay.active .gs-panel {
+      transform: translateY(0);
+    }
+
+    /* ── Search Input Header ── */
+    .gs-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(180,150,80,0.18);
+      background: #fff;
+    }
+    .gs-header svg { color: #b49650; flex-shrink: 0; }
+    #globalSearchInput {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1.05rem;
+      font-family: inherit;
+      background: transparent;
+      color: #1a1713;
+    }
+    #globalSearchInput::placeholder { color: #aaa; }
+    .gs-close {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      color: #888;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .gs-close:hover { background: #f0ebe3; color: #333; }
+
+    /* ── Results Area ── */
+    .gs-results {
+      overflow-y: auto;
+      flex: 1;
+      padding: 12px 8px;
+    }
+    .gs-hint, .gs-empty {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #888;
+      font-size: 0.9rem;
+    }
+    .gs-empty strong { color: #333; }
+
+    .gs-section-label {
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #b49650;
+      padding: 10px 14px 4px;
+      font-weight: 600;
+    }
+
+    /* ── Result Row ── */
+    .gs-result-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s;
+      margin-bottom: 2px;
+    }
+    .gs-result-item:hover { background: rgba(180,150,80,0.09); }
+
+    .gs-thumb {
+      width: 52px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .gs-thumb--round { border-radius: 50%; width: 42px; height: 42px; }
+
+    .gs-page-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(180,150,80,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .gs-result-body { flex: 1; min-width: 0; }
+    .gs-result-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1a1713;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gs-result-meta {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 2px;
+    }
+    .gs-result-price {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #b49650;
+      white-space: nowrap;
+    }
+    .gs-result-arrow { color: #b49650; font-size: 0.9rem; }
+
+    mark.gs-highlight {
+      background: rgba(180,150,80,0.25);
+      color: inherit;
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+
+    /* ── Share Row in Modal ── */
+    .modal-share-row {
+      margin: 1rem 0 0.5rem;
+      padding: 0.9rem 1rem;
+      background: rgba(180,150,80,0.07);
+      border: 1px solid rgba(180,150,80,0.2);
+      border-radius: 10px;
+    }
+    .modal-share-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #8a6a1e;
+      display: block;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+    .modal-share-link-wrap {
+      display: flex;
+      gap: 8px;
+    }
+    .modal-share-input {
+      flex: 1;
+      font-size: 0.76rem;
+      padding: 6px 10px;
+      border: 1px solid rgba(180,150,80,0.3);
+      border-radius: 6px;
+      background: #fff;
+      color: #555;
+      font-family: monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .modal-share-copy-btn {
+      padding: 6px 14px;
+      background: #b49650;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .modal-share-copy-btn:hover { background: #9a7e3a; }
+    .modal-share-copied {
+      display: none;
+      font-size: 0.75rem;
+      color: #2e7d32;
+      margin-top: 5px;
+      font-weight: 600;
+    }
 
 /* ─── 5. PAGE HERO ─── */
 .page-hero {
@@ -381,20 +643,36 @@ ul  { list-style: none; }
 
 /* ─── 18. RESPONSIVE ─── */
 @media (max-width: 900px) {
-  .haven-nav { padding: 0 1.5rem; }
-  .nav-left { flex-direction: column; gap: 0.8rem; align-items: flex-start; }
-  .search-bar-nav { max-width: 100%; width: 100%; }
+  /* Nav: hide links, show hamburger */
   .nav-links {
-    display: none; position: fixed; top: 80px; left: 0; right: 0;
-    flex-direction: column; background: rgba(250,248,244,0.98);
-    backdrop-filter: blur(12px); padding: 2rem; gap: 1.5rem;
-    border-bottom: 1px solid var(--border); z-index: 999;
+    display: none;
+    position: fixed; 
+    top: 80px; 
+    left: 0; 
+    right: 0;
+    flex-direction: column; 
+    background: rgba(250,248,244,0.98);
+    backdrop-filter: blur(12px); 
+    padding: 2rem;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--border); 
+    z-index: 999;
+    align-items: center;
+    justify-content: flex-start;
   }
-  .nav-links.open { display: flex; }
-  .hamburger { display: flex; }
+  .nav-links.open { 
+    display: flex; 
+  }
+  .hamburger { 
+    display: flex;
+  }
+
+  /* General Section Padding for Mobile */
   .section, .section-sm { padding: 3.5rem 1.5rem; }
   .section-header { flex-direction: column; align-items: flex-start; }
   .page-hero-content { padding: 3rem 1.5rem; }
+  
+  /* Grid Adjustments */
   .footer-top { grid-template-columns: 1fr 1fr; padding: 3rem 1.5rem 2rem; }
   .footer-bottom { padding: 1.5rem; flex-direction: column; text-align: center; }
   .form-row { grid-template-columns: 1fr; }
@@ -402,7 +680,8 @@ ul  { list-style: none; }
   .agents-strip { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
-  .search-bar-nav { display: none; }
   .footer-top { grid-template-columns: 1fr; }
   .agents-strip { grid-template-columns: 1fr 1fr; }
+  .nav-text { font-size: 1.2rem; }
+  .nav-logo-img { width: 38px; height: 38px; }
 }
